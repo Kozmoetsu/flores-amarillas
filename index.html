@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+
+<!-- 🔥 CLAVE PARA MOBILE -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Para Giorgelis 💛</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: radial-gradient(circle at center, #1a1a1a, #000);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  overflow: hidden;
+  font-family: 'Segoe UI', sans-serif;
+  color: #fff;
+  text-align: center;
+  padding: 10px;
+}
+
+/* Glow */
+.glow {
+  position: absolute;
+  width: 80vw;
+  height: 80vw;
+  max-width: 400px;
+  max-height: 400px;
+  background: radial-gradient(circle, rgba(255,215,0,0.2), transparent);
+  animation: pulse 4s infinite;
+}
+
+/* SVG RESPONSIVE */
+svg {
+  width: 70vw;
+  max-width: 280px;
+  height: auto;
+}
+
+/* Dibujo */
+.linea {
+  fill: none;
+  stroke: #ffd84d;
+  stroke-width: 1.5;
+  stroke-dasharray: 800;
+  stroke-dashoffset: 800;
+  animation: draw 3s ease forwards;
+}
+
+.petalo {
+  fill: #ffd84d;
+  opacity: 0;
+  filter: drop-shadow(0 0 8px #ffd84d);
+  animation: aparecer 2s forwards;
+  animation-delay: 3s;
+}
+
+.centro {
+  fill: #ffcc00;
+  opacity: 0;
+  animation: aparecer 2s forwards;
+  animation-delay: 3.5s;
+}
+
+/* Nombre */
+.nombre {
+  margin-top: 10px;
+  font-size: clamp(22px, 5vw, 30px);
+  letter-spacing: 3px;
+  opacity: 0;
+  animation: fadeUp 2s forwards;
+  animation-delay: 4.5s;
+}
+
+/* BOTÓN MOBILE FRIENDLY */
+button {
+  margin-top: 20px;
+  padding: 14px 30px;
+  border-radius: 30px;
+  border: none;
+  background: linear-gradient(45deg, #ffd84d, #ffcc00);
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 16px;
+  min-width: 200px;
+  transition: 0.3s;
+  opacity: 0;
+  animation: fadeUp 2s forwards;
+  animation-delay: 5.5s;
+}
+
+button:active {
+  transform: scale(0.95);
+}
+
+/* CARTA COMO MODAL (MEJOR EN CELULAR) */
+.carta {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, 120%);
+  width: 85%;
+  max-width: 320px;
+  padding: 20px;
+  backdrop-filter: blur(15px);
+  background: rgba(255,255,255,0.1);
+  border-radius: 20px;
+  text-align: center;
+  transition: 0.6s;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.carta.activa {
+  transform: translate(-50%, -50%);
+}
+
+/* Texto */
+#texto {
+  white-space: pre-line;
+}
+
+/* Partículas (menos para rendimiento) */
+.sparkle {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: #ffd84d;
+  border-radius: 50%;
+  opacity: 0.5;
+  animation: float 10s infinite;
+}
+
+/* Animaciones */
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes aparecer { to { opacity: 1; } }
+@keyframes fadeUp { to { opacity: 1; transform: translateY(0);} }
+
+@keyframes float {
+  0% { transform: translateY(0);}
+  50% { transform: translateY(-20px);}
+  100% { transform: translateY(0);}
+}
+
+@keyframes pulse {
+  0%,100% { opacity: 0.3;}
+  50% { opacity: 0.6;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="glow"></div>
+
+<svg viewBox="0 0 200 200">
+  <path class="linea" d="M100 200 C100 150, 100 120, 100 100"/>
+  <path class="linea" d="M100 100 C140 40, 180 100, 100 100"/>
+  <path class="linea" d="M100 100 C60 40, 20 100, 100 100"/>
+
+  <circle class="petalo" cx="100" cy="70" r="25"/>
+  <circle class="petalo" cx="130" cy="100" r="25"/>
+  <circle class="petalo" cx="100" cy="130" r="25"/>
+  <circle class="petalo" cx="70" cy="100" r="25"/>
+
+  <circle class="centro" cx="100" cy="100" r="20"/>
+</svg>
+
+<div class="nombre">Giorgelis 💛</div>
+
+<button onclick="abrirCarta()" id="btn">Leer mensaje 💌</button>
+
+<div class="carta" id="carta">
+  <div id="texto"></div>
+</div>
+
+<audio id="musica" loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3">
+</audio>
+
+<script>
+const mensaje = `Giorgelis... 🌼
+
+No sé en qué momento pasaste
+de ser alguien más en el mundo...
+
+a ser alguien que no puedo dejar de pensar 💛
+
+Si pudiera elegir mil veces,
+volvería a encontrarte a ti.
+
+Siempre.`;
+
+function escribirTexto(texto, elemento) {
+  let i = 0;
+  function escribir() {
+    if (i < texto.length) {
+      elemento.innerHTML += texto.charAt(i);
+      i++;
+      setTimeout(escribir, 35);
+    }
+  }
+  escribir();
+}
+
+function abrirCarta(){
+  const carta = document.getElementById("carta");
+  const texto = document.getElementById("texto");
+  const btn = document.getElementById("btn");
+
+  carta.classList.toggle("activa");
+
+  if(texto.innerHTML === ""){
+    escribirTexto(mensaje, texto);
+    btn.innerText = "Cerrar 💌";
+  } else {
+    btn.innerText = "Leer otra vez 💌";
+  }
+}
+
+// Música
+const audio = document.getElementById("musica");
+let started=false;
+
+window.addEventListener("click", ()=>{
+ if(!started){
+  audio.volume=0;
+  audio.play();
+  let v=0;
+  let i=setInterval(()=>{
+    if(v<1){v+=0.05; audio.volume=v;}
+    else clearInterval(i);
+  },200);
+  started=true;
+ }
+});
+
+// Partículas optimizadas
+setInterval(()=>{
+  let s=document.createElement("div");
+  s.className="sparkle";
+  s.style.left=Math.random()*window.innerWidth+"px";
+  s.style.top=Math.random()*window.innerHeight+"px";
+  document.body.appendChild(s);
+  setTimeout(()=>s.remove(),10000);
+},500);
+</script>
+
+</body>
+</html>
